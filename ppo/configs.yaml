@@ -71,8 +71,8 @@ defaults:
   jax:
     platform: cuda
     compute_dtype: bfloat16
-    policy_devices: [0]
-    train_devices: [0]
+    policy_devices: [1]
+    train_devices: [1]
     mock_devices: 0
     prealloc: True
     jit: True
@@ -111,12 +111,24 @@ openai:
   rnnact: False
   replay.size: 1e4
 
+
+vertebrate:
+  task: vertebrate_env
+  run:
+    envs: 32
+    eval_envs: 16
+    debug: False
+  # run: {envs: 16}
+  # jax:
+  #   platform: cpu
+  
+
 multicpu:
-  batch_size: 12
-  batch_length: 10
-  jax.mock_devices: 8
-  jax.policy_devices: [0, 1]
-  jax.train_devices: [2, 3, 4, 5, 6, 7]
+  batch_size: 24
+  batch_length: 32
+  jax.mock_devices: 32
+  jax.policy_devices: [0, 1, 2, 3, 4, 5, 6, 7]
+  jax.train_devices: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
 
 debug:
   batch_size: 8
